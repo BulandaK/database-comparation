@@ -1,0 +1,38 @@
+name: karty-benchmark-mysql-mongodb
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: cards_bench
+      MYSQL_USER: cards_app
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "127.0.0.1:3310:3306"
+    volumes:
+      - mysql_bench_data:/var/lib/mysql
+    command: ["--innodb-buffer-pool-size=256M"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      retries: 15
+      timeout: 5s
+
+  mongodb:
+    image: mongo:8.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: cards_admin
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    ports:
+      - "127.0.0.1:27019:27017"
+    volumes:
+      - mongo_bench_data:/data/db
+    command: ["mongod", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "-u", "cards_admin", "-p", "${MONGO_PASSWORD}", "--authenticationDatabase", "admin", "--eval", "db.adminCommand({ping:1}).ok"]
+      interval: 15s
+      retries: 15
+
+volumes:
+  mysql_bench_data:
+  mongo_bench_data:
