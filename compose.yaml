@@ -1,0 +1,64 @@
+# Środowisko pomiarowe. Wersje obrazów są przypięte, żeby pomiary były powtarzalne.
+# MySQL i MongoDB dopisuje druga osoba z zespołu (te same zasady: stała wersja, limit pamięci).
+name: cardbench
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: cardbench-postgres
+    environment:
+      POSTGRES_USER: cardbench
+      POSTGRES_PASSWORD: cardbench
+      POSTGRES_DB: postgres
+    ports:
+      - "5433:5432"          # 5432 bywa zajęty przez lokalny PostgreSQL
+    command:
+      - postgres
+      - -c
+      - shared_buffers=1GB
+      - -c
+      - work_mem=32MB
+      - -c
+      - maintenance_work_mem=512MB
+      - -c
+      - max_wal_size=4GB
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    mem_limit: 3g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cardbench -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:8
+    container_name: cardbench-redis
+    ports:
+      - "6379:6379"
+    # Bez automatycznego zapisu na dysk (nie zakłóca pomiarów). DEBUG RELOAD służy do
+    # szybkiego odtwarzania stanu z migawki RDB przed kolejnym scenariuszem.
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 3gb
+      - --enable-debug-command
+      - "yes"
+      - --protected-mode
+      - "no"
+    volumes:
+      - redisdata:/data
+    mem_limit: 4g
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:
+  redisdata:
