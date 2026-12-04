@@ -1,0 +1,2 @@
+# Katalog kart musi mieć identyczne bajty na każdym komputerze (manifest.json porównuje jego sha1)
+catalogs/*.jsonl -text
