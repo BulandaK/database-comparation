@@ -1,0 +1,8 @@
+mysql-connector-python>=9.0,<10
+pymongo>=4.8,<5
+python-dotenv>=1.0,<2
+pandas>=2.2,<4
+matplotlib>=3.9,<4
+pytest>=8,<10
+Faker==40.1.2
+requests>=2.31,<3
