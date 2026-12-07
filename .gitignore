@@ -1,0 +1,18 @@
+# Wspólne dla wszystkich części repozytorium (mysql-mongodb/, postgresql-redis/, ...).
+# Działa także wtedy, gdy na bieżącej gałęzi nie ma .gitignore danego podfolderu.
+
+# Środowiska Pythona i lokalne hasła
+.venv/
+venv/
+.env
+
+# Pliki tymczasowe Pythona i testów
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# System i edytory
+.DS_Store
+.vscode/
+.idea/
+*.log
