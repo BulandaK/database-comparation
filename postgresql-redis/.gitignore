@@ -1,0 +1,19 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.DS_Store
+wyniki/*
+!wyniki/.gitkeep
+shared/catalog/cards_catalog.json
+shared/catalog/cards_catalog.csv
+shared/catalog/sources_manifest.json
+shared/datasets/*
+!shared/datasets/.gitkeep
+shared/PRZEKAZ_KOLEGA_*.zip
+
+# Lokalne ustawienia edytora i chwilowe pliki
+.vscode/
+.idea/
+*.log
